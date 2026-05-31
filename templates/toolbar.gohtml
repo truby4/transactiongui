@@ -1,0 +1,49 @@
+{{define "toolbar"}}
+<div id="toolbar" class="toolbar-wrap">
+    <div class="toolbar-file-row">
+            <p class="toolbar-file-path">
+                {{.Path}}
+            </p>
+
+        <button
+            type="button"
+            data-action="closefile"
+        >
+            Close File
+        </button>
+    </div>
+
+    <div class="toolbar-filter-row">
+
+        <div class="filters">
+
+
+    </div>
+        <div class="toolbar-filter-group">
+            <label class="toolbar-filter-label" for="side-filter">Side</label>
+            <select id="side-filter" class="toolbar-filter-select">
+                <option value="" {{if eq .Filter.Side ""}}selected{{end}}>All</option>
+                <option value="A" {{if eq .Filter.Side "A"}}selected{{end}}>A</option>
+                <option value="B" {{if eq .Filter.Side "B"}}selected{{end}}>B</option>
+            </select>
+        </div>
+
+        <div class="toolbar-filter-group">
+            <label class="toolbar-filter-label" for="nozzle-filter">Nozzle</label>
+            <select id="nozzle-filter" class="toolbar-filter-select">
+                <option value="" {{if eq .Filter.Nozz 0}}selected{{end}}>All</option>
+                <option value="1" {{if eq .Filter.Nozz 1}}selected{{end}}>1</option>
+                <option value="2" {{if eq .Filter.Nozz 2}}selected{{end}}>2</option>
+                <option value="3" {{if eq .Filter.Nozz 3}}selected{{end}}>3</option>
+                <option value="4" {{if eq .Filter.Nozz 4}}selected{{end}}>4</option>
+            </select>
+        </div>
+
+        <div class="spacer"></div>
+
+        <span class="toolbar-muted-text">
+            Showing {{ len .FilteredTransactions }} rows
+        </span>
+    </div>
+</div>
+{{end}}

@@ -1,0 +1,34 @@
+{{define "table"}}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                {{range .Headers}}
+                <th>{{.}}</th>
+                {{end}}
+            </tr>
+        </thead>
+
+        <tbody>
+            {{range .FilteredTransactions}}
+            <tr>
+                <td>{{formatString .ID}}</td>
+                <td>{{formatDate .Date}}</td>
+                <td>{{formatString .Side}}</td>
+                <td>{{formatNum .Noz}}</td>
+                <td>{{formatNum .SeqNr}}</td>
+                <td>{{formatVolume .Volume}}</td>
+                <td>{{formatPence .Amount}}</td>
+                <td>{{formatUnitPrice .UnitPrice}}</td>
+                <td>{{formatNum .PresetType}}</td>
+                <td>{{formatVolume .VolPreset}}</td>
+                <td>{{formatDuration .Duration}}</td>
+                <td>{{formatNum .ReasonEOT}}</td>
+                <td>{{formatFlowRate .MaxFlowRate}}</td>
+                <td>{{formatTemp .Temperature}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</div>
+{{end}}

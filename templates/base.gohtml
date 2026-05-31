@@ -1,0 +1,10 @@
+{{define "base"}}
+<main>
+    {{with .TableView}}
+    {{template "toolbar" .}}
+    {{template "table" .}}
+    {{else}}
+    {{template "splash"}}
+    {{end}}
+</main>
+{{end}}
