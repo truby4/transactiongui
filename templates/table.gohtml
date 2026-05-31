@@ -17,14 +17,14 @@
                 <td>{{formatString .Side}}</td>
                 <td>{{formatNum .Noz}}</td>
                 <td>{{formatNum .SeqNr}}</td>
-                <td>{{formatVolume .Volume}}</td>
+                <td class="{{if lt .Volume 50}}highlight{{ end }}">{{formatVolume .Volume}}</td>
                 <td>{{formatPence .Amount}}</td>
                 <td>{{formatUnitPrice .UnitPrice}}</td>
                 <td>{{formatNum .PresetType}}</td>
                 <td>{{formatVolume .VolPreset}}</td>
                 <td>{{formatDuration .Duration}}</td>
                 <td>{{formatNum .ReasonEOT}}</td>
-                <td>{{formatFlowRate .MaxFlowRate}}</td>
+                <td class="{{if lt .MaxFlowRate 30}}highlight{{ end }}">{{formatFlowRate .MaxFlowRate}}</td>
                 <td>{{formatTemp .Temperature}}</td>
             </tr>
             {{end}}

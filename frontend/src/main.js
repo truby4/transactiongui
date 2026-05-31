@@ -1,7 +1,4 @@
 import "./app.css";
-import "./splash.css";
-import "./table.css";
-import "./toolbar.css";
 
 import {
   RenderApp,
